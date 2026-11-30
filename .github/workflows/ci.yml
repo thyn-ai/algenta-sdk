@@ -38,6 +38,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
+      - name: Validate compiled requirements
+        run: python scripts/check_requirements_locks.py
+      - name: Test compiled-requirements guard
+        run: python scripts/test_check_requirements_locks.py
       # Hash-pinned install (OpenSSF Scorecard Pinned-Dependencies): every wheel
       # or sdist pip may select is listed with its sha256 in the compiled
       # requirements file, so a substituted release cannot slip into this lane.
@@ -50,6 +54,8 @@ jobs:
       # isolated build env (--no-build-isolation: its setuptools/wheel backend
       # also comes from the hashed file instead of an unpinned download).
       - run: python -m pip install --no-deps --no-build-isolation -e packages/python-sdk
+      - name: Verify editable-install bootstrap
+        run: python -c "import decision_engine, pip, setuptools, wheel"
       # The coverage floor is 96%, two points under the 98% measured on
       # 2026-09-19 with this exact command. Raise it as coverage improves;
       # never lower it.
