@@ -1,0 +1,11 @@
+{
+  "authorized_at": "2026-12-13T15:33:52Z",
+  "contract_sha256": "cc32d9b2c18e22bfd9bdc358986b8f63faba063e2ff0e50774596094b0543c25",
+  "key_id": "sdk-release-2026-08",
+  "schema_version": 1,
+  "sdk_commit": "1b2e7d1a348261052796f0d8e65bf23846123359",
+  "sdk_repo": "thyn-ai/algenta-sdk",
+  "signature": "ujflOb3tBIO1xXInj+Z4BNcRp0y9WYUv+pNWLGyC4m44XB1KcjEiBfpeiwE62CGiNVSghIQm2fIAuivfrxV5Cw==",
+  "signature_algorithm": "Ed25519",
+  "version": "1.0.48"
+}
