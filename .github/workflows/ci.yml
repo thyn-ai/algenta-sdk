@@ -70,7 +70,7 @@ jobs:
             --strict packages/python-sdk/decision_engine \
             | mypy-baseline filter --config .mypy-baseline.toml
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true  # GitHub OIDC instead of a Codecov token (the job grants id-token write)
           files: ./coverage.xml
@@ -106,7 +106,7 @@ jobs:
       - working-directory: packages/ts-sdk
         run: npm run test:coverage
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true  # GitHub OIDC instead of a Codecov token (the job grants id-token write)
           files: ./packages/ts-sdk/coverage/lcov.info
